@@ -1,7 +1,6 @@
-import React from 'react';
-import { longArrow1, longArrow2, bgStar } from '../../assets/LandingPage';
-import { delay } from 'motion';
 import { motion } from 'motion/react';
+import React from 'react';
+import { bgStar, longArrow1, longArrow2 } from '../../assets/LandingPage';
 import FadeLeft from '../Animation/FadeLeft';
 import FadeRight from '../Animation/FadeRight';
 import FadeUp from '../Animation/FadeUp';
@@ -28,18 +27,18 @@ const VideoSection = () => {
             src={longArrow1}
             alt="arrow"
             className="absolute w-3/4.5 -top-125 ps-3.5"
-            initial={{opacity: 0, y: 50}}
-            animate={{opacity:1, y:0}}
-            transition={{delay:1.5, duration:0.5}}
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.5, duration: 0.5 }}
           />
           <motion.img
             src={longArrow2}
             alt="arrow-2"
             className="absolute -bottom-100"
-            initial={{opacity: 0, y: 50}}
-            whileInView={{opacity:1, y:0}}
-            viewport={{once: true, amount:0.3}}
-            transition={{duration:0.5}}
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.5 }}
           />
           {/* Video Placeholder */}
           {/* <div className="w-full md:flex-1 flex justify-center" data-aos="zoom-in" data-aos-delay="200">
@@ -50,7 +49,7 @@ const VideoSection = () => {
           <ZoomOut>
             <div className="aspect-video min-h-72 rounded-xl overflow-hidden">
               <iframe
-                src="https://www.youtube.com/embed/KVg1S_l90NU?si=3vROs1i6nAOu9_x9&autoplay=1"
+                src="https://www.youtube.com/embed/eQtabWVthvk?si=XccyKqBM_j4gI5IM&autoplay=1"
                 title="YouTube video player"
                 frameborder="0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -77,9 +76,9 @@ const VideoSection = () => {
               <FadeUp delay={0.4}>
                 <p className="text-gray-600 mb-5 text-justify">
                   Yuk, kenalan lebih dekat dengan kami. Lihat siapa saja yang
-                  menjalankan organisasi ini, dengarkan suara mereka, dan rasakan
-                  semangat yang kami bawa di setiap kegiatan. Mereka bukan hanya
-                  anggota — mereka adalah wajah dari semangat kami!
+                  menjalankan organisasi ini, dengarkan suara mereka, dan
+                  rasakan semangat yang kami bawa di setiap kegiatan. Mereka
+                  bukan hanya anggota — mereka adalah wajah dari semangat kami!
                 </p>
               </FadeUp>
               <ZoomIn delay={0.4}>
