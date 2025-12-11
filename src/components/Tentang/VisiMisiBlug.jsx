@@ -34,14 +34,14 @@ const VisiMisiBlug = () => {
   }
 
   return (
-    <div className="bg-white relative min-h-screen flex items-center overflow-hidden ">
+    <div className="bg-white relative min-h-screen flex py-16 px-4 items-center overflow-hidden ">
       {/* Background Decorations */}
       <div
-        className="absolute top-132 left-32 w-48 h-48 bg-cover bg-center z-0"
+        className="absolute top-132 left-32 w-48 h-48 bg-cover bg-center z-0 hidden lg:block"
         style={{ backgroundImage: `url(${BintangBesar})` }}
       />
       <div
-        className="absolute top-24 right-24 w-36 h-36 bg-cover bg-center z-0"
+        className="absolute top-24 right-24 w-36 h-36 bg-cover bg-center z-0 hidden lg:block"
         style={{ backgroundImage: `url(${Bintang})` }}
       />
 
@@ -59,18 +59,18 @@ const VisiMisiBlug = () => {
               transition={{ duration: 0.5, ease: easeOut }}
             />
             <motion.div 
-              className="absolute -top-2 -left-4 w-52 z-20"
+              className="absolute -top-16 md:-top-2 -left-8 sm:left-10 md:-left-4 w-40 sm:w-52 h-40 sm:h-52 z-20"
               initial={{opacity: 0, scale: 1.2}}
               whileInView={{opacity: 1, scale: 1}}
               viewport={{once: true, amount:0.5}}
               transition={{ duration: 0.8, delay: 0.5, ease: easeOut }}
             >
               <div
-                className="w-full h-52 bg-cover bg-center relative z-20"
+                className="w-full h-full bg-cover bg-center relative z-20"
                 style={{ backgroundImage: `url(${Lingkaran})` }}
               />
-              <div className="absolute top-18 left-6 w-40 text-center z-30">
-                <h2 className="text-yellow-500 font-bold text-4xl">2025</h2>
+              <div className="absolute top-13 sm:top-18 left-0.5 sm:left-6 w-40 text-center z-30">
+                <h2 className="text-yellow-500 font-bold text-2xl sm:text-4xl">2025</h2>
                 <p className="text-sm font-semibold">BPH BLUG</p>
               </div>
             </motion.div>
@@ -78,10 +78,10 @@ const VisiMisiBlug = () => {
 
           {/* Right Column - Visi & Misi */}
           <div className="w-full md:w-1/2 relative z-10 flex items-center">
-            <div className="max-w-xl">
+            <div>
               <FadeUp>
                 <div
-                  className="absolute -right-12 top-48 w-24 h-48"
+                  className="absolute -right-12 top-48 w-24 h-48 hidden lg:block"
                   style={{ backgroundImage: `url(${ArrowVisiMisi})` }}
                 />
               </FadeUp>
@@ -98,7 +98,7 @@ const VisiMisiBlug = () => {
                 </h2>
               </FadeRight>
               <FadeLeft delay={0.2}>
-                <p className="text-gray-700 mb-6 text-justify">
+                <p className="text-gray-700 mb-6 md:text-justify">
                   Menjadikan BLUG sebagai organisasi yang memprioritaskan kepedulian terhadap setiap 
                   anggota, membantu mereka berkembang dalam hard skill & soft skill, serta memberikan 
                   kontribusi yang bermakna bagi masyarakat luas.
@@ -106,7 +106,7 @@ const VisiMisiBlug = () => {
               </FadeLeft>
 
               <FadeRight>
-                <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 mb-4">
+                <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">
                   Misi BLUG
                 </h2>
               </FadeRight>

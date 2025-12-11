@@ -7,11 +7,11 @@ import FadeLeft from '../Animation/FadeLeft';
 
 const Sejarah = () => {
   return (
-    <section className="bg-[#2A2A2A] text-white py-16 px-4 md:px-8 font-gilroy">
+    <section className="bg-[#2A2A2A] text-white py-16 sm:px-8">
       <div className="max-w-5xl mx-auto flex flex-col gap-8 items-center">
         {/* Gambar */}
           <motion.div 
-            className="relative rounded-[30px] overflow-hidden w-full max-w-5xl"
+            className="relative sm:rounded-[30px] overflow-hidden w-full max-w-5xl"
             initial={{opacity: 0, scale: 1.2}}
             animate={{opacity: 1, scale: 1}}
             transition={{ duration: 0.5, delay: 0.5, ease: easeOut }}
@@ -19,23 +19,23 @@ const Sejarah = () => {
             <img
               src={poltek}
               alt="Poltek"
-              className="w-full h-auto object-cove"
+              className="w-full h-auto object-cover"
             />
             <div className="absolute inset-0 bg-primary opacity-50" />
           </motion.div>
 
         {/* Konten */}
-        <div className="text-left w-full max-w-5xl">
+        <div className="text-left w-full max-w-5xl px-4 sm:px-0">
           {/* Label */}
           <FlipUp>
-            <p className="text-sm font-semibold text-black bg-primary inline-block px-6 py-1 rounded-full mb-2">
+            <p className="text-sm font-semibold text-black bg-primary inline-block px-6 py-1 rounded-full">
               Penasaran ga sih?
             </p>
           </FlipUp>
           <br />
           {/* Judul */}
           <FadeRight>
-            <h2 className="text-3xl md:text-4xl font-gilroy font-extrabold mb-8 inline-block border-b-[5px] border-primary pb-1">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black mb-8 inline-block border-b-[5px] border-primary pb-1">
               Sejarah terbentuknya Batam Linux User Group
             </h2>
           </FadeRight>
@@ -44,7 +44,7 @@ const Sejarah = () => {
             {/* Paragraf Kiri */}
             <div className="md:w-[50%]">
               <FadeLeft>
-                <p className="text-tertiary leading-relaxed text-justify">
+                <p className="leading-relaxed sm:text-justify">
                   Batam Linux User Group <b>(BLUG)</b> merupakan{' '}
                   <b>Komunitas Pecinta Linux Indonesia (KPLI) </b>
                   yang berlokasi di Kota Batam sebagai wadah yang digunakan untuk
@@ -72,7 +72,7 @@ const Sejarah = () => {
               transition={{ duration: 0.5, ease: easeOut }}
             >
               {/* Quote Card */}
-              <div className="bg-primary text-black font-black  text-2xl rounded-xl py-8 px-10 shadow-xl font-gilroyHeavy text-center">
+              <div className="bg-primary text-black font-black text-xl sm:text-2xl rounded-xl py-4 sm:py-8 px-4 sm:px-10 shadow-xl text-center">
                 Sejarah Perjalanan BLUG
               </div>
 
@@ -82,11 +82,11 @@ const Sejarah = () => {
                 <div className="relative flex flex-col items-center">
                   <div className="w-[2px] bg-primary h-full" />
                   <div className="w-3 h-3 bg-primary rounded-full absolute top-3 -translate-y-1/2" />
-                  <div className="w-3 h-3 bg-primary rounded-full absolute bottom-32 translate-y-1/2" />
-                  <div className="w-3 h-3 bg-primary rounded-full absolute bottom-[60px] translate-y-1/2" />
+                  <div className="w-3 h-3 bg-primary rounded-full absolute top-11 translate-y-1/2" />
+                  <div className="w-3 h-3 bg-primary rounded-full absolute top-28 sm:top-22 md:top-28 translate-y-1/2" />
                 </div>
 
-                <ul className="text-white space-y-5 pl-1 text-justify">
+                <ul className="text-white space-y-5 pl-1">
                   <li>27 September 2003 BLUG berdiri</li>
                   <li>
                     2008 BLUG bergabung sebagai ORMAWA di Politeknik Negeri

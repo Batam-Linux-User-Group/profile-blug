@@ -6,7 +6,7 @@ import background from '../assets/HubungiPage/background.png'; // Import tetap d
 const AltHero = ({ label, title, addStyle }) => {
   return (
     <div
-      className="w-full bg-cover bg-center py-32 text-center text-black"
+      className="w-full bg-auto bg-center py-32 text-center text-black"
       style={{ backgroundImage: `url(${background})` }}
     >
       <motion.div

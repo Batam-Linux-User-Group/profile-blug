@@ -40,7 +40,7 @@ const Header = () => {
 
   return (
     <header className="w-full py-3 sticky top-0 z-50 bg-white shadow-[0_4px_12px_-2px_rgba(255,229,103,0.3)]">
-      <nav className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <nav className="container lg:max-w-screen-lg mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between">
           {/* Logo */}
           <div className="flex-shrink-0">
@@ -60,7 +60,7 @@ const Header = () => {
 
           {/* Desktop Menu */}
           <div className="hidden lg:flex-1 lg:flex lg:items-center lg:justify-center">
-            <ul className="flex space-x-2 lg:space-x-4 lg:space-x-8">
+            <ul className="flex space-x-2 lg:space-x-8">
               {navItems.map((item, index) => (
                 <NavItems
                   key={index}
