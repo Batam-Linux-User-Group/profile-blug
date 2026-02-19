@@ -1,2 +1,4 @@
 import { pengurusDetail } from "./Pengurus";
-export {pengurusDetail}
+import { artikelList } from "./Artikel";
+
+export { pengurusDetail, artikelList };

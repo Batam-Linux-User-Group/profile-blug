@@ -3,7 +3,7 @@ import React from 'react';
 import greenLine from '../assets/AltHero/line_green.png'; // Import tetap di sini
 import background from '../assets/HubungiPage/background.png'; // Import tetap di sini
 
-const AltHero = ({ label, title, addStyle }) => {
+const AltHero = ({ label, title, subtitle, addStyle }) => {
   return (
     <div
       className="w-full bg-cover bg-center py-32 text-center text-black"
@@ -66,6 +66,8 @@ const AltHero = ({ label, title, addStyle }) => {
               );
             case 'kontak':
               return <div>Hubungi Kami</div>;
+            default:
+              return subtitle ? <span>{subtitle}</span> : null;
           }
         })()}
       </motion.h2>
