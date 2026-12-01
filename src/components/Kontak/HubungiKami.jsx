@@ -25,7 +25,7 @@ const HubungiKami = () => {
       className="w-full bg-no-repeat"
       style={{ backgroundImage: `url(${bg_star})` }}
     >
-      <div className="lg:max-w-screen-lg mx-auto grid grid-cols-1 lg:grid-cols-2 lg:gap-5 lg:py-20 items-stretch">
+      <div className="mx-auto grid w-full max-w-screen-lg grid-cols-1 items-stretch gap-5 px-4 py-8 sm:px-6 md:py-12 lg:grid-cols-2 lg:px-0 lg:py-20">
         {/* Kartu Kontak */}
         <FlipLeft>
           <div className="h-full relative lg:rounded-2xl overflow-hidden text-white lg:shadow-xl">
@@ -58,8 +58,8 @@ const HubungiKami = () => {
                     />
                   </div>
                   <div>
-                    <p className="font-bold">Aurellia - Sekretaris 1</p>
-                    <p className="text-sm">080132114212</p>
+                    <p className="font-bold">Tera Faqih - Sekretaris 1</p>
+                    <p className="text-sm">0822-8589-8311</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
@@ -70,8 +70,8 @@ const HubungiKami = () => {
                     />
                   </div>
                   <div>
-                    <p className="font-bold">Kayla - Sekretaris 2</p>
-                    <p className="text-sm">080132114212</p>
+                    <p className="font-bold">Tara - Sekretaris 2</p>
+                    <p className="text-sm">0822-8589-8311</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
@@ -94,7 +94,7 @@ const HubungiKami = () => {
         {/* Form Kirim Pesan */}
         <FlipRight>
           <div className="h-full bg-white px-4 py-10 md:px-16 lg:px-10 lg:rounded-2xl lg:shadow-[0_0_10px_rgba(0,0,0,0.1)]">
-            <h3 className="text-4xl font-black mb-6">Kirim Kami Pesan</h3>
+            <h3 className="mb-6 text-2xl font-black sm:text-3xl lg:text-4xl">Kirim Kami Pesan</h3>
             <form className="space-y-1">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>

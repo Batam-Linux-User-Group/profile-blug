@@ -17,16 +17,16 @@ import FlipUp from "../Animation/FlipUp";
 const ProgramUnggulan = () => {
   return (
     <div className="bg-white font-sans text-gray-800 overflow-x-hidden">
-      <div className="max-w-5xl mx-auto py-12 relative">
+      <div className="relative mx-auto w-full max-w-5xl px-4 py-12 sm:px-6 lg:px-0">
         <img
           src={BintangBesar}
           alt="Bintang Besar"
-          className="absolute top-32 -left-4 w-40 z-0"
+          className="absolute top-32 -left-4 z-0 hidden w-40 sm:block"
         />
         <img
           src={Bintang}
           alt="Bintang"
-          className="absolute bottom-0 right-4 w-24 z-0"
+          className="absolute right-4 bottom-0 z-0 hidden w-24 sm:block"
         />
 
         <div className="text-center">
@@ -36,7 +36,7 @@ const ProgramUnggulan = () => {
             </div>
           </FlipDown>
           <FadeUp>
-            <h1 className="text-4xl font-extrabold mb-2">
+            <h1 className="mb-2 text-2xl font-extrabold sm:text-3xl md:text-4xl">
               Program Unggulan: BLUGCAMP!
             </h1>
           </FadeUp>
@@ -45,7 +45,7 @@ const ProgramUnggulan = () => {
               alt="Garis"
               className="mx-auto mt-1 w-40 relative left-40"
             /> */}
-            <svg className="mx-auto mt-1 w-50 relative left-40" width="257" height="16" viewBox="0 0 257 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg className="relative mx-auto mt-1 w-40 sm:w-50" width="257" height="16" viewBox="0 0 257 16" fill="none" xmlns="http://www.w3.org/2000/svg">
               <motion.path 
                 d="M2.00017 13.3562C58.0488 5.78697 187.089 -5.4201 254.861 10.3056" 
                 stroke="#F9D00A" 
@@ -64,14 +64,14 @@ const ProgramUnggulan = () => {
         
         <FlipUp>
           <div
-            className="group lg:max-w-screen-lg mx-auto rounded-xl flex items-center justify-between px-6 py-10 mt-16 shadow transition-shadow hover:shadow-[0_0_30px_#facc15] overflow-hidden relative duration-1000 ease-in-out"
+            className="group relative mx-auto mt-12 flex w-full flex-col items-start justify-between gap-6 overflow-hidden rounded-xl px-4 py-6 shadow transition-shadow duration-1000 ease-in-out hover:shadow-[0_0_30px_#facc15] sm:mt-16 sm:px-6 sm:py-10 md:flex-row lg:max-w-screen-lg"
             style={{ backgroundColor: "#fefce8" }}
           >
             <div
               className="absolute inset-0 bg-cover bg-center opacity-0 group-hover:opacity-100 transition-opacity duration-500"
               style={{ backgroundImage: `url(${BelajarSiber})` }}
             ></div>
-            <div className="relative max-w-lg z-10 text-gray-800 group-hover:text-white transition-colors duration-300">
+            <div className="relative z-10 w-full max-w-lg text-gray-800 transition-colors duration-300 group-hover:text-white md:w-auto">
               <span className="text-xs bg-primary px-3 py-1 rounded-full font-bold border-2 border-primary transition-all duration-300 group-hover:bg-transparent group-hover:text-white">
                 Yuk, Kenal Linux Lebih Dalam!
               </span>
@@ -92,14 +92,14 @@ const ProgramUnggulan = () => {
             <img
               src={Hacker}
               alt="Hacker"
-              className="w-44 z-10 transition-opacity duration-300 group-hover:opacity-0"
+              className="z-10 hidden w-44 transition-opacity duration-300 group-hover:opacity-0 md:block"
             />
           </div>
         </FlipUp>
         
         <FlipDown>
           <div
-            className="group lg:max-w-screen-lg mx-auto rounded-xl flex items-center justify-between px-6 py-10 mt-6 shadow transition-shadow hover:shadow-[0_0_30px_#facc15] overflow-hidden relative duration-1000 ease-in-out"
+            className="group relative mx-auto mt-6 flex w-full flex-col items-start justify-between gap-6 overflow-hidden rounded-xl px-4 py-6 shadow transition-shadow duration-1000 ease-in-out hover:shadow-[0_0_30px_#facc15] sm:px-6 sm:py-10 md:flex-row lg:max-w-screen-lg"
             style={{ backgroundColor: "#fefce8" }}
             data-aos="flip-down"
           >
@@ -107,7 +107,7 @@ const ProgramUnggulan = () => {
               className="absolute inset-0 bg-cover bg-center opacity-0 group-hover:opacity-100 transition-opacity duration-500"
               style={{ backgroundImage: `url(${BelajarProgramming})` }}
             ></div>
-            <div className="relative max-w-lg z-10 text-gray-800 group-hover:text-white transition-colors duration-300">
+            <div className="relative z-10 w-full max-w-lg text-gray-800 transition-colors duration-300 group-hover:text-white md:w-auto">
               <span className="text-xs bg-primary px-3 py-1 rounded-full font-bold border-2 border-primary transition-all duration-300 group-hover:bg-transparent group-hover:text-white">
                 Pengen Belajar Buat Website? Yuk
               </span>
@@ -128,7 +128,7 @@ const ProgramUnggulan = () => {
             <img
               src={Ngoding}
               alt="Ngoding"
-              className="w-44 z-10 transition-opacity duration-300 group-hover:opacity-0"
+              className="z-10 hidden w-44 transition-opacity duration-300 group-hover:opacity-0 md:block"
             />
           </div>
         </FlipDown>

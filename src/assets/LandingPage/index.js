@@ -27,7 +27,8 @@ import Garis from './ProgramUnggulan/Garis.png';
 import Hacker from './ProgramUnggulan/Hacker.png';
 import Ngoding from './ProgramUnggulan/Ngoding.png';
 
-import bg_pengurus from "./Partnership/bg_pengurus.webp";
+import bg_pengurus2025 from "./Partnership/bg_pengurusLama.webp";
+import bg_pengurus2026 from "./Partnership/bg_pengurusBaru.webp";
 import cyberlabs from "./Partnership/cyberlabs.png";
 import logo_batamdev from "./Partnership/logo_batamdev.png";
 
@@ -35,6 +36,9 @@ import ArrowVisiMisi from "./VisiMisiBlug/ArrowVisiMisi.png";
 import FotoBlug from "./VisiMisiBlug/FotoBlug.png";
 import Lingkaran from "./VisiMisiBlug/Lingkaran.png";
 import Next from "./VisiMisiBlug/Next.png";
+import FotoBlugNew from "./VisiMisiBlug/FotoBlugNew.png";
 
-export { arrow, ArrowVisiMisi, arrowYellow, background, BelajarProgramming, BelajarSiber, bg_pengurus, bgStar, Bintang, BintangBesar, blug, cyberlabs, decorativeImage, Dot, FotoBlug, Garis, garisVektor, Hacker, ic_eye, ic_target, Lingkaran, logo_batamdev, longArrow1, longArrow2, misiBackground, Next, Ngoding, visiBackground };
+
+
+export { arrow, ArrowVisiMisi, FotoBlugNew, arrowYellow, background, BelajarProgramming, BelajarSiber,  bgStar, Bintang, BintangBesar, blug, cyberlabs, decorativeImage, Dot, FotoBlug, Garis, garisVektor, Hacker, ic_eye, ic_target, Lingkaran, logo_batamdev, longArrow1, longArrow2, misiBackground, Next, Ngoding, visiBackground, bg_pengurus2025, bg_pengurus2026 };
 

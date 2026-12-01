@@ -8,7 +8,11 @@ const StartAtTop = () => {
     window.scrollTo(0,0);
   }, [pathname]);
 
-  return <Outlet />;
+  return (
+    <div className="overflow-x-clip">
+      <Outlet />
+    </div>
+  );
 }
 
 export default StartAtTop
