@@ -1,31 +1,45 @@
 import { useEffect, useState, useRef } from "react"
-import { pengurusDetail } from "../../data"
+import {
+  pengurusDetail,
+  pengurusDetailNew,
+} from "../../data";
 
-const PopupWithPagination = ({ isOpen, onClose, divisiSelect }) => {
+const PopupWithPagination = ({
+  isOpen,
+  onClose,
+  divisiSelect,
+  showOld = false,
+}) => {
   const [index, setIndex] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
-  
+
   const [mounted, setMounted] = useState(false);
   const [visible, setVisible] = useState(false);
   const [activeKey, setActiveKey] = useState(null);
   const timersRef = useRef([]);
 
-  useEffect(()=>{
+  useEffect(() => {
     if (isOpen) {
       setActiveKey(divisiSelect);
       setIndex(0);
       setMounted(true);
       setVisible(false);
-      
-      requestAnimationFrame( () => {
+
+      requestAnimationFrame(() => {
         requestAnimationFrame(() => setVisible(true));
       });
     } else if (!isOpen) {
       setVisible(false);
     }
   }, [isOpen, divisiSelect]);
-  
-  const dataDivisi = activeKey ? pengurusDetail[activeKey] : null;
+
+  const dataSource = showOld
+    ? pengurusDetail
+    : pengurusDetailNew;
+
+  const dataDivisi = activeKey
+    ? dataSource[activeKey]
+    : null;
   const anggota = dataDivisi?.anggota ?? [];
   const total = anggota.length;
   const currentAnggota = total > 0 ? anggota[index] : null;
@@ -37,7 +51,7 @@ const PopupWithPagination = ({ isOpen, onClose, divisiSelect }) => {
     const prePrev = new Image();
     prePrev.src = anggota[(index - 1 + total) % total]?.foto || "";
   }, [index, total, anggota]);
-  
+
   const clearTimers = () => {
     timersRef.current.forEach(clearTimeout);
     timersRef.current = [];
@@ -47,7 +61,7 @@ const PopupWithPagination = ({ isOpen, onClose, divisiSelect }) => {
     return clearTimers;
   }, []);
 
-  
+
   if (!mounted) return null;
   if (!dataDivisi) return <div>Data tidak ditemukan</div>;
 
@@ -60,7 +74,7 @@ const PopupWithPagination = ({ isOpen, onClose, divisiSelect }) => {
       }, 150),
       setTimeout(() => {
         setIsTransitioning(false);
-      }, 300) 
+      }, 300)
     );
   };
 
@@ -68,10 +82,11 @@ const PopupWithPagination = ({ isOpen, onClose, divisiSelect }) => {
   const handlePrev = () => fadeSwap((prev) => (prev - 1 + total) % total);
 
   const handleOverlayTransitionEnd = e => {
-  if (e.target === e.currentTarget && e.propertyName === 'opacity' && !visible) {
-    setMounted(false);
-    setActiveKey(null);
-  }}
+    if (e.target === e.currentTarget && e.propertyName === 'opacity' && !visible) {
+      setMounted(false);
+      setActiveKey(null);
+    }
+  }
 
 
   return (
@@ -116,45 +131,91 @@ const PopupWithPagination = ({ isOpen, onClose, divisiSelect }) => {
             ))}
           </div>
         </div>
-
         {/* RIGHT SIDE */}
-        <div className="w-full lg:w-1/2 relative flex flex-col items-center justify-center">
+        <div className="w-full lg:w-1/2 relative flex items-center justify-center">
 
-          {/* Member Photo */}
+          {/* FRAME BACKGROUND + FOTO */}
           <div
-            key={index}
-            className={`z-10 transition-all duration-300 p-8 ${isTransitioning ? "opacity-0 scale-95" : "opacity-100 scale-100"}`}
+            className={`relative w-full max-w-md aspect-[3/4] rounded-2xl overflow-hidden transition-all duration-300 ${isTransitioning
+                ? "opacity-0 scale-95"
+                : "opacity-100 scale-100"
+              }`}
+            style={{
+              backgroundImage: currentAnggota?.background
+                ? `url(${currentAnggota.background})`
+                : undefined,
+              backgroundSize: "120% 120%",
+              backgroundPosition: "center",
+              backgroundRepeat: "no-repeat",
+            }}
           >
-            <div className="group">
-              <img
-                loading="lazy"
-                src={currentAnggota?.foto || "/placeholder.svg"}
-                alt={currentAnggota?.nama}
-                className="w-full h-full object-contain transition-all duration-300"
-              />
-            </div>
+            {/* FOTO */}
+            <img
+              key={index}
+              src={currentAnggota?.foto || "/placeholder.svg"}
+              alt={currentAnggota?.nama}
+              loading="lazy"
+              className="absolute left-1/2 bottom-0 -translate-x-1/2 object-contain max-w-none"
+              style={{
+                height: currentAnggota?.photoSize || "100%",
+                width: "auto",
+                maxHeight: "none",
+              }}
+            />
           </div>
+          {/* NAME & POSITION OVERLAY */}
+          {currentAnggota && (
+            <div className="absolute bottom-[2%] left-1/2 z-20 w-[78%] -translate-x-1/2">
 
-          {/* Navigation Arrows */}
+              {/* Nama dengan frame kuning */}
+              <div className="relative border-2 border-yellow-400 bg-black/50 px-4 py-2 text-center">
+                <h3 className="text-white text-xl sm:text-2xl font-bold drop-shadow-lg">
+                  {currentAnggota.nama}
+                </h3>
+
+                {/* Kotak dekorasi kiri atas */}
+                <span className="absolute -top-1.5 -left-1.5 h-3 w-3 bg-yellow-400" />
+
+                {/* Kotak dekorasi kanan atas */}
+                <span className="absolute -top-1.5 -right-1.5 h-3 w-3 bg-yellow-400" />
+
+                {/* Kotak dekorasi kiri bawah */}
+                <span className="absolute -bottom-1.5 -left-1.5 h-3 w-3 bg-yellow-400" />
+
+                {/* Kotak dekorasi kanan bawah */}
+                <span className="absolute -bottom-1.5 -right-1.5 h-3 w-3 bg-yellow-400" />
+              </div>
+
+              {/* Jabatan */}
+              <div className="mx-auto w-fit min-w-[45%] bg-yellow-400 px-5 py-2 text-center text-sm sm:text-base font-medium text-black">
+                {currentAnggota.jabatan}
+              </div>
+
+            </div>
+          )}
+
+          {/* PREVIOUS */}
           <button
             onClick={handlePrev}
             disabled={isTransitioning}
-            className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-primary cursor-pointer text-black p-2 sm:p-3 rounded-full z-20 shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-110 active:scale-95"
+            className="absolute left-0 top-1/2 -translate-y-1/2 bg-primary cursor-pointer text-black p-2 sm:p-3 rounded-full z-20 shadow-lg hover:scale-110 active:scale-95 transition-all"
           >
             <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
           </button>
 
+          {/* NEXT */}
           <button
             onClick={handleNext}
             disabled={isTransitioning}
-            className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-gradient-to-r bg-primary cursor-pointer text-black p-2 sm:p-3 rounded-full z-20 shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-110 active:scale-95"
+            className="absolute right-0 top-1/2 -translate-y-1/2 bg-primary cursor-pointer text-black p-2 sm:p-3 rounded-full z-20 shadow-lg hover:scale-110 active:scale-95 transition-all"
           >
             <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
           </button>
+
         </div>
       </div>
     </div>

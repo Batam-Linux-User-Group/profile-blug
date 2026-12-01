@@ -1,5 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
-import { pengurusDetail } from "../../data";
+import {
+  pengurusDetail,
+  pengurusDetailNew,
+} from "../../data";
 import FadeUp from "../Animation/FadeUp";
 import {
   motion,
@@ -11,7 +14,7 @@ import {
 
 const divisiVariants = [];
 
-const TeamSectionMobile = () => {
+const TeamSectionMobile = ({ showOld = false }) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.3 });
 
@@ -24,7 +27,9 @@ const TeamSectionMobile = () => {
   const [isAnggotaChanging, setIsAnggotaChanging] = useState(false);
   const [direction, setDirection] = useState(1);
 
-  const dataDivisi = pengurusDetail[divisi[divisiIndex]];
+const dataSource = showOld ? pengurusDetail : pengurusDetailNew;
+
+const dataDivisi = dataSource[divisi[divisiIndex]];
   const anggota = dataDivisi?.anggota ?? [];
   const anggotaTotal = anggota.length;
   const currentAnggota = anggotaTotal > 0 ? anggota[anggotaIndex] : null;
@@ -143,16 +148,19 @@ const TeamSectionMobile = () => {
               <path
                 d="M2.58203 10.9238L22.4296 10.9238M2.58203 10.9238L11.0882 2.41769M2.58203 10.9238L11.0882 19.4299"
                 stroke="black"
-                stroke-width="4"
-                stroke-linecap="round"
-                stroke-linejoin="round"
+                strokeWidth="4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               />
             </svg>
           </motion.button>
 
           <AnimatePresence custom={direction} mode="wait">
-            <AnggotaSlide key={`${divisiIndex}-${anggotaIndex}`} foto={currentAnggota?.foto} />
-          </AnimatePresence>
+  <AnggotaSlide
+    key={`${divisiIndex}-${anggotaIndex}-${showOld}`}
+    anggota={currentAnggota}
+  />
+</AnimatePresence>
 
           <motion.button
             onClick={() => changeAnggota(1)}
@@ -172,9 +180,9 @@ const TeamSectionMobile = () => {
               <path
                 d="M21.8477 10.9238L2.00004 10.9238M21.8477 10.9238L13.3415 2.41769M21.8477 10.9238L13.3415 19.4299"
                 stroke="black"
-                stroke-width="4"
-                stroke-linecap="round"
-                stroke-linejoin="round"
+                strokeWidth="4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               />
             </svg>
           </motion.button>
@@ -200,23 +208,22 @@ const TeamSectionMobile = () => {
             </motion.div>
           </AnimatePresence>
 
-          {dataDivisi.bullet.map((text, i) => (
-            <AnimatePresence mode="wait">
-              <motion.div key={`${divisiIndex}-${i}`} className="flex flex-col justify-center gap-2"
-                initial={{opacity: 0, x: 50}}
-                whileInView={{opacity: 1, x: 0}}
-                exit={{opacity:0}}
-                viewport={{once: true, amount:0.5}}
-                transition={{ duration: 0.5, ease: easeOut }}
-              >
-                <h2 className="text-xl text-gray-200 font-bold">{text}</h2>
-                <hr className="text-primary border-t-3 rounded" />
-                <p className="text-sm text-gray-200">
-                  {dataDivisi.bulletDesc[i]}
-                </p>
-              </motion.div>
-            </AnimatePresence>
-          ))}
+    {dataDivisi.bullet.map((text, i) => (
+  <motion.div
+    key={`${divisiIndex}-${i}`}
+    className="flex flex-col justify-center gap-2"
+    initial={{ opacity: 0, x: 50 }}
+    whileInView={{ opacity: 1, x: 0 }}
+    viewport={{ once: true, amount: 0.5 }}
+    transition={{ duration: 0.5, ease: easeOut }}
+  >
+    <h2 className="text-xl text-gray-200 font-bold">{text}</h2>
+    <hr className="text-primary border-t-3 rounded" />
+    <p className="text-sm text-gray-200">
+      {dataDivisi.bulletDesc[i]}
+    </p>
+  </motion.div>
+))}
         </div>
       </div>
     </div>
@@ -240,19 +247,60 @@ const DivisiSlide = ({ logo }) => {
   );
 };
 
-const AnggotaSlide = ({foto}) => {
+const AnggotaSlide = ({ anggota }) => {
   const direction = usePresenceData();
 
-  return(
-    <motion.img
-      src={foto}
-      className="aspect-square min-w-0 max-w-[22rem] flex-1 rounded-xl object-cover"
+  if (!anggota) return null;
+
+  return (
+    <motion.div
+      className="relative aspect-[4/5] min-w-0 max-w-[22rem] flex-1 overflow-hidden rounded-xl"
       initial={{ opacity: 0, x: direction * 50 }}
       animate={{ x: 0, opacity: 1 }}
       exit={{ opacity: 0, x: direction * -50 }}
       transition={{ duration: 0.3, ease: easeOut }}
-    />
-  )
-}
+      style={{
+        backgroundImage: anggota.background
+          ? `url(${anggota.background})`
+          : undefined,
+        backgroundSize: anggota.backgroundSize || "100% 100%",
+        backgroundPosition: anggota.backgroundPosition || "center",
+        backgroundRepeat: "no-repeat",
+        backgroundColor: anggota.background,
+      }}
+    >
+      {/* FOTO */}
+      <img
+        src={anggota.foto}
+        alt={anggota.nama}
+        className="absolute bottom-0 left-1/2 -translate-x-1/2 object-contain max-w-none"
+        style={{
+          height: anggota.photoSize || "100%",
+          width: "auto",
+          maxHeight: "none",
+        }}
+      />
+
+      {/* NAMA & JABATAN */}
+      <div className="absolute bottom-[10%] left-1/2 z-20 w-[82%] -translate-x-1/2">
+        <div className="relative border-2 border-yellow-400 bg-black/50 px-3 py-2 text-center">
+          <h3 className="text-white text-lg sm:text-xl font-bold drop-shadow-lg">
+            {anggota.nama}
+          </h3>
+
+          {/* Dekorasi sudut */}
+          <span className="absolute -top-1.5 -left-1.5 h-3 w-3 bg-yellow-400" />
+          <span className="absolute -top-1.5 -right-1.5 h-3 w-3 bg-yellow-400" />
+          <span className="absolute -bottom-1.5 -left-1.5 h-3 w-3 bg-yellow-400" />
+          <span className="absolute -bottom-1.5 -right-1.5 h-3 w-3 bg-yellow-400" />
+        </div>
+
+        <div className="mx-auto w-fit min-w-[45%] bg-yellow-400 px-4 py-1.5 text-center text-xs sm:text-sm font-medium text-black">
+          {anggota.jabatan}
+        </div>
+      </div>
+    </motion.div>
+  );
+};
 
 export default TeamSectionMobile;

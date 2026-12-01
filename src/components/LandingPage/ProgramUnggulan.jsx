@@ -49,8 +49,8 @@ const ProgramUnggulan = () => {
               <motion.path 
                 d="M2.00017 13.3562C58.0488 5.78697 187.089 -5.4201 254.861 10.3056" 
                 stroke="#F9D00A" 
-                stroke-width="4" 
-                stroke-linecap="round"
+                strokeWidth="4" 
+                strokeLinecap="round"
                 initial={{pathLength: 0, opacity: 0}}
                 whileInView={{pathLength: 1, opacity: 1}}
                 viewport={{once: true, amount:0.5}}

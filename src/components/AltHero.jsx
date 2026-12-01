@@ -58,8 +58,8 @@ const AltHero = ({ label, title, subtitle, addStyle }) => {
                     <path
                       d="M2.00002 14.7918C118.737 7.14757 388.22 -4.95214 532.248 7.80264"
                       stroke="#F9D00A"
-                      stroke-width="4"
-                      stroke-linecap="round"
+                      strokeWidth="4"
+                      strokeLinecap="round"
                     />
                   </svg>
                 </div>
