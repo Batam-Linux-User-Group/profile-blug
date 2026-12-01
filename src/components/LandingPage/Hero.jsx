@@ -8,7 +8,7 @@ import {
   useTransform,
 } from "motion/react";
 
-import { arrow, arrowYellow, blug} from "../../assets/LandingPage";
+import { arrow, arrowYellow, blug } from "../../assets/LandingPage";
 
 const TITLE = "BATAM LINUX USER GROUP";
 const LETTER_DELAY = 0.05;
@@ -32,8 +32,8 @@ const Hero = ({ title, subTitle }) => {
   return (
     <motion.section
       ref={ref}
-className="relative flex min-h-0 items-start overflow-hidden bg-cover bg-center pt-6 pb-10 sm:min-h-[620px] sm:h-[85vh] sm:max-h-[850px] sm:items-center sm:py-0"
-style={{
+      className="relative flex min-h-0 items-start overflow-hidden bg-cover bg-center pt-6 pb-10 sm:min-h-[620px] sm:h-[85vh] sm:max-h-[850px] sm:items-center sm:pt-10"
+      style={{
         backgroundImage: `url(/images/bgPoltek.webp)`,
         backgroundPositionY: bgY,
       }}
@@ -47,11 +47,12 @@ style={{
       </div>
 
       {/* Main Content */}
-      <div className="relative z-10 mx-auto w-full max-w-screen-xl px-5 sm:px-8 lg:px-16">
-  <div className="relative w-full max-w-3xl">
-          {/* Welcome Text */}
+<div className="relative z-10 mx-auto w-full max-w-screen-xl px-5 sm:px-8 lg:px-12">
+  
+<div className="relative w-full max-w-3xl md:translate-x-1 md:-translate-y-8">         
+   {/* Welcome Text */}
           <motion.p
-className="mb-2 w-fit bg-primary px-3 py-2 text-sm font-bold text-gray-800 sm:mb-3 sm:px-4 sm:text-lg"            initial={{ opacity: 0, y: -30 }}
+            className="mb-2 w-fit bg-primary px-3 py-2 text-sm font-bold text-gray-800 sm:mb-3 sm:px-4 sm:text-lg" initial={{ opacity: 0, y: -30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.5, ease: easeOut }}
           >
@@ -165,26 +166,26 @@ className="mb-2 w-fit bg-primary px-3 py-2 text-sm font-bold text-gray-800 sm:mb
         </div>
       </div>
 
-      {/* Right Side Illustration */}
-      <motion.div
-        className="absolute right-0 top-0 z-0 hidden h-full w-[40%] items-end justify-end md:flex lg:w-[45%]"
-        initial={{ opacity: 0, x: 60 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 0.8, duration: 0.7, ease: easeOut }}
-      >
-        {/* Ellipse Background */}
-        <div
-          className="absolute inset-0 bg-contain bg-right-bottom bg-no-repeat brightness-80"
-          style={{ backgroundImage: `url(/images/ellipse.webp)` }}
-        />
+{/* Right Side Illustration */}
+<motion.div
+  className="absolute right-0 top-0 z-0 hidden h-full w-[clamp(320px,45vw,750px)] items-end justify-end md:flex"
+  initial={{ opacity: 0, x: 60 }}
+  animate={{ opacity: 1, x: 0 }}
+  transition={{ delay: 0.8, duration: 0.7, ease: easeOut }}
+>
+  {/* Ellipse Background */}
+  <div
+    className="absolute inset-0 bg-contain bg-right-bottom bg-no-repeat brightness-80"
+    style={{ backgroundImage: `url(/images/ellipse.webp)` }}
+  />
 
-        {/* Barelang */}
-        <img
-          src="/logo_blug 1.png"
-          alt="Jembatan Barelang"
-          className="relative z-10 h-auto w-full max-w-none object-contain object-bottom"
-        />
-      </motion.div>
+  {/* BLUG Illustration */}
+  <img
+    src="/logo_blug 1.png"
+    alt="Jembatan Barelang"
+    className="relative z-10 h-auto max-h-[90%] w-full object-contain object-bottom"
+  />
+</motion.div>
     </motion.section>
   );
 };

@@ -164,27 +164,27 @@ const TeamSection = () => {
                 </div>
               </div>
 
-{/* Gambar pengurus */}
-<div className="absolute inset-x-0 bottom-0 z-20 h-[72%] flex items-end justify-center px-4 md:px-8 overflow-hidden">
-  <img
-    key={`${div.title}-${showOld ? 'old' : 'new'}`}
-    src={showOld ? div.oldImage : div.image}
-    alt={`${div.label} ${showOld ? 'Pengurus Lama' : 'Pengurus Baru'}`}
-    className="h-auto max-w-none object-contain object-bottom
+              {/* Gambar pengurus */}
+              <div className="absolute inset-x-0 bottom-0 z-20 h-[72%] flex items-end justify-center px-4 md:px-8 overflow-hidden">
+                <img
+                  key={`${div.title}-${showOld ? 'old' : 'new'}`}
+                  src={showOld ? div.oldImage : div.image}
+                  alt={`${div.label} ${showOld ? 'Pengurus Lama' : 'Pengurus Baru'}`}
+                  className="h-auto max-w-none object-contain object-bottom
       transition-transform duration-700 ease-in-out
       group-hover:scale-110"
-    style={{
-      width: showOld ? div.oldSize : div.newSize,
-    }}
-  />
-</div>
+                  style={{
+                    width: showOld ? div.oldSize : div.newSize,
+                  }}
+                />
+              </div>
             </motion.div>
           ))}
         </div>
       </div>
 
       {/* Modal */}
-     <PopupWithPagination
+    <PopupWithPagination
   isOpen={isModalOpen}
   onClose={handleCloseModal}
   divisiSelect={selectedDivisi}
