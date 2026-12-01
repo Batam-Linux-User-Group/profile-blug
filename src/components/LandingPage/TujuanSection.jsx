@@ -42,7 +42,7 @@ const TujuanSection = () => {
       <div className="inset-0" style={{ filter: 'blur(0px)' }}>
         {/* Background decorative elements dengan blur */}
         <div
-          className="absolute bottom-40 right-40 w-45 h-30 opacity-60 bg-cover bg-center"
+          className="absolute bottom-40 right-40 hidden h-30 w-45 bg-cover bg-center opacity-60 md:block"
           style={{
             backgroundImage: `url(${decorativeImage})`,
             filter: 'blur(2px)',
@@ -50,7 +50,7 @@ const TujuanSection = () => {
         ></div>
 
         {/* Main container */}
-        <div className="lg:max-w-screen-lg mx-auto py-20 relative z-10">
+        <div className="relative z-10 mx-auto w-full px-4 py-12 sm:px-6 md:py-20 lg:max-w-screen-lg lg:px-0">
           {/* Header section */}
           <div className="text-center mb-12">
             {/* Yellow tag */}
@@ -62,7 +62,7 @@ const TujuanSection = () => {
 
             {/* Main title */}
             <FadeUp>
-              <h1 className="text-4xl md:text-5xl font-black mb-6">
+              <h1 className="mb-6 text-3xl font-black sm:text-4xl md:text-5xl">
                 Tujuan Utama <span className="text-primary">BLUG</span>
               </h1>
             </FadeUp>
@@ -71,13 +71,13 @@ const TujuanSection = () => {
             <div className="max-w-2xl mx-auto mb-8">
               <div className="flex items-start gap-3">
                 <div
-                  className="absolute top-48 left-16 w-22 h-16 bg-cover bg-center rotate-180"
+                  className="absolute top-48 left-16 hidden h-16 w-22 rotate-180 bg-cover bg-center md:block"
                   style={{
                     backgroundImage: `url(${decorativeImage})`,
                   }}
                 ></div>
                 <FadeRight>
-                  <p className="text-gray-200 text-base leading-relaxed pt-2">
+                  <p className="pt-2 text-sm leading-relaxed text-gray-200 sm:text-base">
                     Menjadikan BLUG sebagai ruang belajar dan berkembang untuk
                     semua, baik anggota internal maupun eksternal, yang ingin
                     mendalami Linux dan ekosistem open source. Kami mendorong
@@ -111,7 +111,7 @@ const TujuanSection = () => {
             ].map((item, idx) => (
               <motion.div
                 key={idx}
-                className="flex flex-col relative w-full h-80 bg-[#3e3e3e] overflow-hidden group rounded-2xl border-4 border-transparent hover:border-primary transition-colors duration-700 justify-center items-center"
+                className="group relative flex min-h-72 w-full flex-col items-center justify-center overflow-hidden rounded-2xl border-4 border-transparent bg-[#3e3e3e] p-5 transition-colors duration-700 hover:border-primary md:h-80 md:p-0"
                 variants={item.variants}
                 initial="hidden"
                 whileInView="visible"
@@ -124,22 +124,22 @@ const TujuanSection = () => {
                 style={{ perspective: 1000, transformStyle: 'preserve-3d' }}
               >
                 <div
-                  className="absolute inset-0 bg-cover bg-center opacity-0 group-hover:opacity-100 transition-opacity duration-700"
+                  className="absolute inset-0 hidden bg-cover bg-center opacity-0 transition-opacity duration-700 md:block md:group-hover:opacity-100"
                   style={{
                     backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.7)), url(${item.bg})`,
                   }}
                 />
-                <p className="absolute start-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-xs text-gray-200 w-3/4 text-center opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+                <p className="w-full text-center text-sm text-gray-200 md:absolute md:start-1/2 md:top-1/2 md:w-3/4 md:-translate-x-1/2 md:-translate-y-1/2 md:text-xs md:opacity-0 md:transition-opacity md:duration-700 md:group-hover:opacity-100">
                   {item.desc}
                 </p>
                 {/* Overlay */}
                 <div className="bg-primary w-16 h-16 rounded-lg flex items-center justify-center mb-4">
                   {item.icon}
                 </div>
-                <h3 className="transition-transform duration-700 transform group-hover:-translate-y-25 font-black text-2xl mb-2 text-white">
+                <h3 className="mb-2 transform text-xl font-black text-white transition-transform duration-700 sm:text-2xl md:group-hover:-translate-y-25">
                   {item.title}
                 </h3>
-                <div className="w-10 h-1 bg-primary mx-auto z-1 rounded"></div>
+                <div className="z-1 mx-auto h-1 w-10 rounded bg-primary"></div>
               </motion.div>
             ))}
           </div>

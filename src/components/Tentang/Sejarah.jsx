@@ -19,7 +19,7 @@ const Sejarah = () => {
             <img
               src={poltek}
               alt="Poltek"
-              className="w-full h-auto object-cove"
+              className="h-auto w-full object-cover"
             />
             <div className="absolute inset-0 bg-primary opacity-50" />
           </motion.div>
@@ -40,11 +40,11 @@ const Sejarah = () => {
             </h2>
           </FadeRight>
 
-          <div className="flex flex-col md:flex-row gap-8 items-start">
+          <div className="flex w-full flex-col items-start gap-8 md:flex-row">
             {/* Paragraf Kiri */}
-            <div className="md:w-[50%]">
+            <div className="w-full md:w-[50%]">
               <FadeLeft>
-                <p className="text-tertiary leading-relaxed text-justify">
+                <p className="text-tertiary leading-relaxed text-left md:text-justify">
                   Batam Linux User Group <b>(BLUG)</b> merupakan{' '}
                   <b>Komunitas Pecinta Linux Indonesia (KPLI) </b>
                   yang berlokasi di Kota Batam sebagai wadah yang digunakan untuk
@@ -65,14 +65,14 @@ const Sejarah = () => {
 
             {/* Quote + List */}
             <motion.div
-              className="md:w-[45%] flex flex-col gap-6"
+              className="flex w-full flex-col gap-6 md:w-[45%]"
               initial={{opacity: 0, x: -50}}
               whileInView={{opacity: 1, x: 0}}
               viewport={{once: true, amount:0.5}}
               transition={{ duration: 0.5, ease: easeOut }}
             >
               {/* Quote Card */}
-              <div className="bg-primary text-black font-black  text-2xl rounded-xl py-8 px-10 shadow-xl font-gilroyHeavy text-center">
+              <div className="rounded-xl bg-primary px-5 py-6 text-center font-gilroyHeavy text-xl font-black text-black shadow-xl sm:px-10 sm:py-8 sm:text-2xl">
                 Sejarah Perjalanan BLUG
               </div>
 
@@ -86,7 +86,7 @@ const Sejarah = () => {
                   <div className="w-3 h-3 bg-primary rounded-full absolute bottom-[60px] translate-y-1/2" />
                 </div>
 
-                <ul className="text-white space-y-5 pl-1 text-justify">
+                <ul className="space-y-5 pl-1 text-left text-white md:text-justify">
                   <li>27 September 2003 BLUG berdiri</li>
                   <li>
                     2008 BLUG bergabung sebagai ORMAWA di Politeknik Negeri

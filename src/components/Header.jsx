@@ -60,7 +60,7 @@ const Header = () => {
 
           {/* Desktop Menu */}
           <div className="hidden lg:flex-1 lg:flex lg:items-center lg:justify-center">
-            <ul className="flex space-x-2 lg:space-x-4 lg:space-x-8">
+            <ul className="flex space-x-2 lg:space-x-4">
               {navItems.map((item, index) => (
                 <NavItems
                   key={index}
@@ -136,15 +136,15 @@ const MobileNavItem = ({ label, link, isActive }) => {
 
 const OSCButton = () => (
   <a
-    href="/osc"
+    href="/osc2026"
     target="_self"
     onClick={(e) => {
       e.preventDefault();
-      window.location.href = '/osc';
+      window.location.href = '/osc2026';
     }}
     className="inline-flex items-center justify-center px-4 py-2 border-4 border-secondary-dark rounded-full text-sm lg:text-base font-bold text-secondary-dark bg-primary hover:bg-yellow-400 transition-all duration-300 hover:scale-105 whitespace-nowrap"
   >
-    Daftar OSC 2025
+    Daftar OSC 2026
   </a>
 );
 

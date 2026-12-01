@@ -6,8 +6,11 @@ import IntiDivision from '../components/Pengurus/IntiDivision';
 import TeamSection from '../components/Pengurus/TeamSection';
 import TeamSectionMobile from '../components/Pengurus/TeamSectionMobile';
 
+import { intiImageBaru, intiImageLama } from '../assets/Pengurus';
+
 const Pengurus = () => {
   const [isLargeScreen, setIsLargeScreen] = useState(false);
+
   useEffect(() => {
     const handleResize = () => {
       setIsLargeScreen(window.innerWidth >= 1024);
@@ -22,6 +25,7 @@ const Pengurus = () => {
   return (
     <div>
       <Header />
+
       <AltHero
         label="Temui Tim Kami"
         title="Badan Pengurus Harian"
@@ -30,12 +34,18 @@ const Pengurus = () => {
 
       {isLargeScreen ? (
         <>
-          <IntiDivision />
+          {/* Satu komponen, default pengurus baru */}
+          <IntiDivision
+            imageBaru={intiImageBaru}
+            imageLama={intiImageLama}
+          />
+
           <TeamSection />
         </>
       ) : (
         <TeamSectionMobile />
       )}
+
       <Footer />
     </div>
   );

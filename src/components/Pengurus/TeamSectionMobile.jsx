@@ -124,11 +124,11 @@ const TeamSectionMobile = () => {
         </div>
 
         {/* FOTO ANGGOTA SECTION */}
-        <div ref={ref} className="flex justify-center items-center my-5">
+        <div ref={ref} className="my-5 flex w-full max-w-[30rem] items-center justify-between gap-2">
           <motion.button
             onClick={() => changeAnggota(-1)}
             disabled={isAnggotaChanging}
-            className="bg-primary cursor-pointer text-black p-2 sm:p-3 rounded-full z-20 shadow-lg"
+            className="z-20 shrink-0 cursor-pointer rounded-full bg-primary p-2 text-black shadow-lg sm:p-3"
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: isInView ? 1 : 0, x: isInView ? 0 : -50 }}
             transition={{ duration: 0.5, ease: easeOut }}
@@ -157,7 +157,7 @@ const TeamSectionMobile = () => {
           <motion.button
             onClick={() => changeAnggota(1)}
             disabled={isAnggotaChanging}
-            className="bg-primary cursor-pointer text-black p-2 sm:p-3 rounded-full z-20 shadow-lg"
+            className="z-20 shrink-0 cursor-pointer rounded-full bg-primary p-2 text-black shadow-lg sm:p-3"
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: isInView ? 1 : 0, x: isInView ? 0 : 50 }}
             transition={{ duration: 0.5, ease: easeOut }}
@@ -246,7 +246,7 @@ const AnggotaSlide = ({foto}) => {
   return(
     <motion.img
       src={foto}
-      className="size-[85%]"
+      className="aspect-square min-w-0 max-w-[22rem] flex-1 rounded-xl object-cover"
       initial={{ opacity: 0, x: direction * 50 }}
       animate={{ x: 0, opacity: 1 }}
       exit={{ opacity: 0, x: direction * -50 }}

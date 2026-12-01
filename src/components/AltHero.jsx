@@ -6,7 +6,7 @@ import background from '../assets/HubungiPage/background.png'; // Import tetap d
 const AltHero = ({ label, title, subtitle, addStyle }) => {
   return (
     <div
-      className="w-full bg-cover bg-center py-32 text-center text-black"
+      className="w-full bg-cover bg-center px-4 py-20 sm:py-28 md:py-32 text-center text-black"
       style={{ backgroundImage: `url(${background})` }}
     >
       <motion.div
@@ -19,7 +19,7 @@ const AltHero = ({ label, title, subtitle, addStyle }) => {
         {label}
       </motion.div>
       <motion.h2
-        className="text-3xl md:text-4xl font-black mt-4"
+        className="mt-4 text-2xl leading-tight font-black sm:text-3xl md:text-4xl"
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.5, delay: 0.3, ease: easeOut }}
@@ -43,12 +43,12 @@ const AltHero = ({ label, title, subtitle, addStyle }) => {
             case 'pengurus':
               return (
                 <div className="flex flex-col">
-                  <h2 className="text-primary">
+                  <h2 className="text-xl text-primary sm:text-2xl md:text-4xl">
                     Batam Linux User Group{' '}
-                    <span className="text-gray-800">2025</span>
+                    <span className="text-gray-800">2026</span>
                   </h2>
                   <svg
-                    className="relative w-100 self-center right-11"
+                    className="relative w-full max-w-[33.4375rem] self-center"
                     width="535"
                     height="17"
                     viewBox="0 0 535 17"

@@ -18,15 +18,15 @@ const VideoSection = () => {
 
   return (
     <section
-      className="relative pt-50 pb-100 bg-white bg-no-repeat"
+      className="relative pt-16 pb-16 md:pt-50 md:pb-100 bg-white bg-no-repeat"
       style={{ backgroundImage: `url(${bgStar})` }}
     >
-      <div className="lg:max-w-screen-lg mx-auto">
+      <div className="w-full max-w-screen-lg px-4 sm:px-6 lg:px-0 mx-auto">
         <div className="flex relative flex-col md:flex-row items-center gap-8">
           <motion.img
             src={longArrow1}
             alt="arrow"
-            className="absolute w-3/4.5 -top-125 ps-3.5"
+            className="hidden md:block absolute w-3/4.5 -top-125 ps-3.5"
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.5, duration: 0.5 }}
@@ -34,7 +34,7 @@ const VideoSection = () => {
           <motion.img
             src={longArrow2}
             alt="arrow-2"
-            className="absolute -bottom-100"
+            className="hidden md:block absolute -bottom-100"
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
@@ -46,19 +46,21 @@ const VideoSection = () => {
               <div className="w-0 h-0 border-l-[30px] border-l-primary border-t-[20px] border-t-transparent border-b-[20px] border-b-transparent"></div>
             </div>
           </div> */}
-          <ZoomOut>
-            <div className="aspect-video min-h-72 rounded-xl overflow-hidden">
-              <iframe
-                src="https://www.youtube.com/embed/eQtabWVthvk?si=XccyKqBM_j4gI5IM&autoplay=1"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen
-                className="w-full h-full"
-              ></iframe>
-            </div>
-          </ZoomOut>
+          <div className="w-full md:flex-1">
+            <ZoomOut>
+              <div className="w-full aspect-video rounded-xl overflow-hidden">
+                <iframe
+                  src="https://www.youtube.com/embed/HqK7idXPL90?si=cXUczElkUqvRcu3K"
+                  title="YouTube video player"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                  className="w-full h-full"
+                ></iframe>
+              </div>
+            </ZoomOut>
+          </div>
 
           {/* Content */}
           <div className="w-full md:flex-1 flex justify-center md:justify-start">
@@ -69,12 +71,12 @@ const VideoSection = () => {
                 </span>
               </FadeLeft>
               <FadeRight delay={0.4}>
-                <h2 className="text-3xl font-extrabold text-gray-800 mb-4 leading-tight">
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-800 mb-4 leading-tight">
                   Video Profil BLUG 2025
                 </h2>
               </FadeRight>
               <FadeUp delay={0.4}>
-                <p className="text-gray-600 mb-5 text-justify">
+                <p className="text-gray-600 mb-5 text-left md:text-justify">
                   Yuk, kenalan lebih dekat dengan kami. Lihat siapa saja yang
                   menjalankan organisasi ini, dengarkan suara mereka, dan
                   rasakan semangat yang kami bawa di setiap kegiatan. Mereka
@@ -84,7 +86,7 @@ const VideoSection = () => {
               <ZoomIn delay={0.4}>
                 <button
                   onClick={goToYoutube}
-                  className="px-6 py-2 rounded-full font-bold border-4 border-gray-800 bg-primary text-gray-800 transition duration-200 hover:bg-gray-800 hover:text-primary hover:border-primary shadow-md active:bg-gray-800 active:text-primary active:shadow-inner cursor-pointer"
+                  className="w-full sm:w-auto px-6 py-2 rounded-full font-bold border-4 border-gray-800 bg-primary text-gray-800 transition duration-200 hover:bg-gray-800 hover:text-primary hover:border-primary shadow-md active:bg-gray-800 active:text-primary active:shadow-inner cursor-pointer"
                 >
                   Kunjungi Kanal
                 </button>
