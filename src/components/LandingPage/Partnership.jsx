@@ -57,7 +57,7 @@ const Partnership = () => {
                   : 'text-white/60 hover:text-white hover:bg-white/10'
               }`}
             >
-              {year === '2025' ? 'Pengurus Lama' : 'Pengurus Baru'}
+              {year === '2025' ? 'Pengurus 2025' : 'Pengurus 2026'}
             </button>
           ))}
         </div>
