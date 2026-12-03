@@ -7,23 +7,23 @@ import ZoomOut from '../Animation/ZoomOut';
 const IntiDivision = ({ imageBaru, imageLama }) => {
   const [showLama, setShowLama] = useState(false);
 
-  const imageSettings = {
-    baru: {
-      width: '100%',
-      maxWidth: '1000px',
-      scale: 1,
-      x: -50,
-      y: 0,
-    },
+const imageSettings = {
+  baru: {
+    width: '100%',
+    maxWidth: '1000px',
+    scale: 1,
+    x: 0,
+    y: 0,
+  },
 
-    lama: {
-      width: '100%',
-      maxWidth: '1000px',
-      scale: 1,
-      x: 0,
-      y: 0,
-    },
-  };
+  lama: {
+    width: '100%',
+    maxWidth: '1000px',
+    scale: 1,
+    x: 0,
+    y: 0,
+  },
+};
 
   const currentSettings = showLama
     ? imageSettings.lama
@@ -78,49 +78,48 @@ const IntiDivision = ({ imageBaru, imageLama }) => {
       {/* Period switch button */}
       <button
         onClick={() => setShowLama((prev) => !prev)}
-        className="mt-8 px-6 py-3 border border-[#F9D00A] text-[#F9D00A]
+        className="mt-3 px-6 py-3 border border-[#F9D00A] text-[#F9D00A]
           hover:bg-[#F9D00A] hover:text-black transition-all duration-300
           font-semibold rounded-md"
       >
         {showLama
-          ? '← Kembali ke Pengurus Baru'
-          : 'Lihat Pengurus Lama →'}
+          ? '← Kembali ke Pengurus 2026'
+          : 'Lihat Pengurus 2025 →'}
       </button>
 
-      {/* Image */}
-      <div className="w-full mt-8 flex justify-center items-center overflow-visible">
-        <AnimatePresence mode="wait">
-          <motion.img
-            key={showLama ? 'pengurus-lama' : 'pengurus-baru'}
-            src={image}
-            alt={showLama ? 'Pengurus Inti Lama' : 'Pengurus Inti Baru'}
-            className="h-auto object-contain"
-            style={{
-              width: currentSettings.width,
-              maxWidth: currentSettings.maxWidth,
-              transformOrigin: 'center center',
-            }}
-            initial={{
-              opacity: 0,
-              y: 20,
-            }}
-            animate={{
-              opacity: 1,
-              scale: currentSettings.scale,
-              x: currentSettings.x,
-              y: currentSettings.y,
-            }}
-            exit={{
-              opacity: 0,
-              y: -20,
-            }}
-            transition={{
-              duration: 0.4,
-              ease: easeOut,
-            }}
-          />
-        </AnimatePresence>
-      </div>
+{/* Image */}
+<div className="w-full mt-8 flex justify-center items-center overflow-hidden px-4">
+  <AnimatePresence mode="wait">
+    <motion.img
+      key={showLama ? 'pengurus-2025' : 'pengurus-2026'}
+      src={image}
+      alt={showLama ? 'Pengurus Inti Lama' : 'Pengurus Inti Baru'}
+      className="block w-full h-auto object-contain"
+      style={{
+        maxWidth: currentSettings.maxWidth,
+        transformOrigin: 'center center',
+      }}
+      initial={{
+        opacity: 0,
+        y: 20,
+      }}
+      animate={{
+        opacity: 1,
+        scale: currentSettings.scale,
+        x: currentSettings.x,
+        y: currentSettings.y,
+      }}
+      exit={{
+        opacity: 0,
+        y: -20,
+      }}
+      transition={{
+        duration: 0.4,
+        ease: easeOut,
+      }}
+    />
+  </AnimatePresence>
+</div>
     </section>
   );
 };

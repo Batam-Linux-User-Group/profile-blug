@@ -108,7 +108,7 @@ const TeamSection = () => {
           >
             {showOld
               ? '← Kembali ke Pengurus Baru'
-              : 'Lihat Pengurus Lama →'}
+              : 'Lihat Pengurus 2025 →'}
           </button>
         </div>
 
